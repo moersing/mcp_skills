@@ -15,7 +15,8 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 ## Routing rules
 
 - 加密货币价格、24h 涨跌、市值、成交量 → `get_crypto_price`（输入 `btc,eth` 或 CoinGecko id；法币用 `usd,cny`）。不要凭记忆回答，回答时带上 `fetched_at_utc` 和来源。
-- 法币汇率与换算 → `convert_currency`；注明 `rate_date`。不要用它查加密货币。
+- 法币汇率与换算 → `convert_currency`；注明 `rate_date`。不要用它查加密货币或股票。
+- 股票、ETF、指数、黄金原油行情 → `get_stock_quote`、`get_index_quote`；不知道代码先 `search_stock`；历史走势用 `get_stock_history`。Yahoo 数据可能延迟，回答要注明来源和时间。
 - 天气、空气质量、日出日落、UV → `get_weather`（或单独用 `get_air_quality`）。地点可写中文城市名，也接受 `纬度,经度`。
 - 节假日 → `get_public_holidays`，国家/地区代码用 ISO 两位码（CN、HK、US、JP 等）。
 - 时区换算、日期加减与天数差 → `convert_timezone`、`calculate_date`；不要手算日期。
