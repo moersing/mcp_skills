@@ -29,6 +29,11 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 
 - 重复性主题（六合彩开奖、固定数据页等）先查来源登记：`find_sources(topic)`；命中且未过期就直接 `read_url`，成功用 `report_source_result(id, true)`，失败用 `false` 并回退搜索。
 - 搜索后找到可用来源：`read_url` 成功即 `remember_source(topic, url, note)` 存为 auto；用户确认“这个对了”再 `promote_source(id)`。连续两次成功也会自动转 verified；连续两次失败会自动过期。
+## Cache
+
+- `read_url` 会自动对可信域名做分级缓存（政府/高校/官方文档 30 天，主流媒体 1 天，用户确认来源 3 天）；命中会直接返回。
+- 需要排查时用 `cache_stats`、`list_cache`、`purge_cache`；时效要求高时给请求加 `Cache-Control: no-cache`。
+
 ## Rules
 
 - 工具返回 `{"error": ...}` 时简洁说明原因，再考虑改用 `search_web`；不要把失败结果当成事实。
