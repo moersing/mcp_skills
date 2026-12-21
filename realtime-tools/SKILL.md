@@ -25,6 +25,7 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 - 二维码 → `generate_qr`，把返回的 `data_uri` 用 Markdown 图片展示：`![QR](data_uri)`。
 - 哈希、编码解码、单位换算 → `hash_text`、`encode_text`、`convert_units`，直接调用，不要猜结果。
 - 查看服务器已生成的定时报告 → `list_reports` 列出报告，再用 `get_report(path)` 读取；用户问“最近报告/本周简报”时先查这里。
+- 查看/搜索/写入 Notion 文档库 → 先 `list_docs` 或 `search_docs(query)`，再用 `get_doc(doc)` 读取；用户说“记到 Notion/文档库”时用 `save_doc(title, content)` 保存。
 
 ## Rules
 
