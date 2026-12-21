@@ -27,6 +27,8 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 - 哈希、编码解码、单位换算 → `hash_text`、`encode_text`、`convert_units`，直接调用，不要猜结果。
 - 查看/搜索/写入 Notion 文档库 → 先 `list_docs` 或 `search_docs(query)`，再用 `get_doc(doc)` 读取；用户说“记到 Notion/文档库”时用 `save_doc(title, content)` 保存。
 
+- 重复性主题（六合彩开奖、固定数据页等）先查来源登记：`find_sources(topic)`；命中且未过期就直接 `read_url`，成功用 `report_source_result(id, true)`，失败用 `false` 并回退搜索。
+- 搜索后找到可用来源：`read_url` 成功即 `remember_source(topic, url, note)` 存为 auto；用户确认“这个对了”再 `promote_source(id)`。连续两次成功也会自动转 verified；连续两次失败会自动过期。
 ## Rules
 
 - 工具返回 `{"error": ...}` 时简洁说明原因，再考虑改用 `search_web`；不要把失败结果当成事实。
