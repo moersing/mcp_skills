@@ -26,7 +26,7 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 - 哈希、编码解码、单位换算 → `hash_text`、`encode_text`、`convert_units`，直接调用，不要猜结果。
 - 查看服务器已生成的定时报告 → `list_reports` 列出报告，再用 `get_report(path)` 读取；用户问“最近报告/本周简报”时先查这里。
 - 查看/搜索/写入 Notion 文档库 → 先 `list_docs` 或 `search_docs(query)`，再用 `get_doc(doc)` 读取；用户说“记到 Notion/文档库”时用 `save_doc(title, content)` 保存。
-- 定时提醒 / 定时查价格 → `schedule_reminder`、`schedule_price_check`；查看和取消用 `list_scheduled_tasks`、`cancel_scheduled_task`。`run_at` 用指定时区（默认 Asia/Shanghai）的明确时间，如 `2026-12-26 10:00`；用户说“周末/下周一”时先换算成明确日期时间再调用，时间不明确先问。结果通过 WxPusher 推送到微信（只有 accepted 才算受理）。
+- 定时提醒 / 定时查价格 → `schedule_reminder`、`schedule_price_check`；查看和取消用 `list_scheduled_tasks`、`cancel_scheduled_task`。`run_at` 用指定时区（默认 Asia/Shanghai）的明确时间，如 `2026-12-26 10:00`；用户说“周末/下周一”时先换算成明确日期时间再调用，时间不明确先问。结果推送到企业微信 Bot；失败时由 WxPusher 兜底（只有 accepted 才算受理）。
 
 ## Rules
 
