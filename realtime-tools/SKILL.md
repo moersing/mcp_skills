@@ -29,6 +29,9 @@ Prefer the `rikka-tools` MCP tools over web search for live or structured data. 
 
 - 重复性主题（六合彩开奖、固定数据页等）先查来源登记：`find_sources(topic)`；命中且未过期就直接 `read_url`，成功用 `report_source_result(id, true)`，失败用 `false` 并回退搜索。
 - 搜索后找到可用来源：`read_url` 成功即 `remember_source(topic, url, note)` 存为 auto；用户确认“这个对了”再 `promote_source(id)`。连续两次成功也会自动转 verified；连续两次失败会自动过期。
+- 个人记忆：用户说“记住/以后用这个”用 `remember_memory(topic, content, tags, source_url)`，内容压成摘要；确认过的传 `verified=true`。先 `search_memory(query)` 再问用户，短词会自动走 LIKE。
+- 同义说法用 `add_memory_alias(term, alias)`；结果不对可用 `forget_memory(id)` 删除，`memory_stats` 看用量。
+
 ## Cache
 
 - `read_url` 会自动对可信域名做分级缓存（政府/高校/官方文档 30 天，主流媒体 1 天，用户确认来源 3 天）；命中会直接返回。
